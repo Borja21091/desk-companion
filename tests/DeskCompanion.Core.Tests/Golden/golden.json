@@ -1,0 +1,437 @@
+{
+"cases": [
+{
+"set": "cat",
+"animation": "idle",
+"frame": 0,
+"coat": "orange tabby",
+"addons": [],
+"dog": false
+},
+{
+"set": "cat",
+"animation": "idle",
+"frame": 0,
+"coat": "grey tabby",
+"addons": [],
+"dog": false
+},
+{
+"set": "cat",
+"animation": "idle",
+"frame": 0,
+"coat": "black",
+"addons": [],
+"dog": false
+},
+{
+"set": "cat",
+"animation": "idle",
+"frame": 0,
+"coat": "white",
+"addons": [],
+"dog": false
+},
+{
+"set": "cat",
+"animation": "idle",
+"frame": 0,
+"coat": "blue-grey",
+"addons": [],
+"dog": false
+},
+{
+"set": "cat",
+"animation": "idle",
+"frame": 0,
+"coat": "tuxedo",
+"addons": [],
+"dog": false
+},
+{
+"set": "cat",
+"animation": "idle",
+"frame": 0,
+"coat": "bicolour",
+"addons": [],
+"dog": false
+},
+{
+"set": "cat",
+"animation": "idle",
+"frame": 0,
+"coat": "calico",
+"addons": [],
+"dog": false
+},
+{
+"set": "cat",
+"animation": "idle",
+"frame": 0,
+"coat": "tortoiseshell",
+"addons": [],
+"dog": false
+},
+{
+"set": "cat",
+"animation": "idle",
+"frame": 0,
+"coat": "colourpoint",
+"addons": [],
+"dog": false
+},
+{
+"set": "dog_floppy",
+"animation": "idle",
+"frame": 0,
+"coat": "golden",
+"addons": [],
+"dog": true
+},
+{
+"set": "dog_floppy",
+"animation": "idle",
+"frame": 0,
+"coat": "black",
+"addons": [],
+"dog": true
+},
+{
+"set": "dog_floppy",
+"animation": "idle",
+"frame": 0,
+"coat": "chocolate",
+"addons": [],
+"dog": true
+},
+{
+"set": "dog_floppy",
+"animation": "idle",
+"frame": 0,
+"coat": "black and tan",
+"addons": [],
+"dog": true
+},
+{
+"set": "dog_floppy",
+"animation": "idle",
+"frame": 0,
+"coat": "tricolour",
+"addons": [],
+"dog": true
+},
+{
+"set": "dog_floppy",
+"animation": "idle",
+"frame": 0,
+"coat": "collie",
+"addons": [],
+"dog": true
+},
+{
+"set": "dog_floppy",
+"animation": "idle",
+"frame": 0,
+"coat": "saddle",
+"addons": [],
+"dog": true
+},
+{
+"set": "dog_floppy",
+"animation": "idle",
+"frame": 0,
+"coat": "spotted",
+"addons": [],
+"dog": true
+},
+{
+"set": "dog_floppy",
+"animation": "idle",
+"frame": 0,
+"coat": "brindle",
+"addons": [],
+"dog": true
+},
+{
+"set": "dog_floppy",
+"animation": "idle",
+"frame": 0,
+"coat": "merle",
+"addons": [],
+"dog": true
+},
+{
+"set": "dog_floppy",
+"animation": "idle",
+"frame": 0,
+"coat": "red and white",
+"addons": [],
+"dog": true
+},
+{
+"set": "dog_floppy",
+"animation": "idle",
+"frame": 0,
+"coat": "masked fawn",
+"addons": [],
+"dog": true
+},
+{
+"set": "kitten",
+"animation": "sit",
+"frame": 0,
+"coat": "bicolour",
+"addons": [
+"collar"
+],
+"dog": false
+},
+{
+"set": "kitten",
+"animation": "sit",
+"frame": 0,
+"coat": "bicolour",
+"addons": [
+"bell"
+],
+"dog": false
+},
+{
+"set": "kitten",
+"animation": "sit",
+"frame": 0,
+"coat": "bicolour",
+"addons": [
+"tag"
+],
+"dog": false
+},
+{
+"set": "kitten",
+"animation": "sit",
+"frame": 0,
+"coat": "bicolour",
+"addons": [
+"bowtie"
+],
+"dog": false
+},
+{
+"set": "kitten",
+"animation": "sit",
+"frame": 0,
+"coat": "bicolour",
+"addons": [
+"bandana"
+],
+"dog": false
+},
+{
+"set": "kitten",
+"animation": "sit",
+"frame": 0,
+"coat": "bicolour",
+"addons": [
+"glasses"
+],
+"dog": false
+},
+{
+"set": "kitten",
+"animation": "sit",
+"frame": 0,
+"coat": "bicolour",
+"addons": [
+"sunglasses"
+],
+"dog": false
+},
+{
+"set": "kitten",
+"animation": "sit",
+"frame": 0,
+"coat": "bicolour",
+"addons": [
+"partyhat"
+],
+"dog": false
+},
+{
+"set": "kitten",
+"animation": "sit",
+"frame": 0,
+"coat": "bicolour",
+"addons": [
+"beanie"
+],
+"dog": false
+},
+{
+"set": "kitten",
+"animation": "sit",
+"frame": 0,
+"coat": "bicolour",
+"addons": [
+"tophat"
+],
+"dog": false
+},
+{
+"set": "kitten",
+"animation": "sit",
+"frame": 0,
+"coat": "bicolour",
+"addons": [
+"flower"
+],
+"dog": false
+},
+{
+"set": "kitten",
+"animation": "sit",
+"frame": 0,
+"coat": "bicolour",
+"addons": [
+"santahat"
+],
+"dog": false
+},
+{
+"set": "kitten",
+"animation": "sit",
+"frame": 0,
+"coat": "bicolour",
+"addons": [
+"pumpkin"
+],
+"dog": false
+},
+{
+"set": "puppy_pointed",
+"animation": "held",
+"frame": 1,
+"coat": "golden",
+"addons": [
+"sunglasses",
+"bandana",
+"tophat"
+],
+"dog": true
+}
+],
+"coats": {
+"cat": {
+"orange tabby": {
+"kind": "tabby",
+"base": "#e0913f",
+"pattern": "#b4601f",
+"belly": "#f3cf9c"
+},
+"grey tabby": {
+"kind": "tabby",
+"base": "#9a9ca3",
+"pattern": "#55575f",
+"belly": "#cfcfd2"
+},
+"black": {
+"kind": "solid",
+"base": "#2d2c35"
+},
+"white": {
+"kind": "solid",
+"base": "#eeeae4"
+},
+"blue-grey": {
+"kind": "solid",
+"base": "#7f8ba0"
+},
+"tuxedo": {
+"kind": "tuxedo",
+"base": "#2d2c35",
+"white": "#eeeae4"
+},
+"bicolour": {
+"kind": "bicolour",
+"base": "#8f6f52",
+"white": "#eeeae4"
+},
+"calico": {
+"kind": "calico",
+"base": "#eeeae4",
+"pattern": "#d98434",
+"second": "#35323a"
+},
+"tortoiseshell": {
+"kind": "tortie",
+"base": "#3a3136",
+"pattern": "#b5672c"
+},
+"colourpoint": {
+"kind": "point",
+"base": "#eaddc8",
+"pattern": "#5a4436"
+}
+},
+"dog": {
+"golden": {
+"kind": "light",
+"base": "#d9a45a",
+"belly": "#f0d6a4"
+},
+"black": {
+"kind": "solid",
+"base": "#2d2c35"
+},
+"chocolate": {
+"kind": "solid",
+"base": "#6d4630"
+},
+"black and tan": {
+"kind": "light",
+"base": "#2f2c33",
+"belly": "#b8742f"
+},
+"tricolour": {
+"kind": "tri",
+"base": "#c47f3c",
+"pattern": "#2f2c33",
+"white": "#eeeae4"
+},
+"collie": {
+"kind": "bicolour",
+"base": "#2f2c35",
+"white": "#eeeae4"
+},
+"saddle": {
+"kind": "saddle",
+"base": "#c28b4e",
+"pattern": "#34302f"
+},
+"spotted": {
+"kind": "spots",
+"base": "#eeeae4",
+"pattern": "#2f2c33"
+},
+"brindle": {
+"kind": "brindle",
+"base": "#a5763f",
+"pattern": "#4a3324"
+},
+"merle": {
+"kind": "merle",
+"base": "#a3abb8",
+"pattern": "#4a4f5c"
+},
+"red and white": {
+"kind": "white",
+"base": "#b5652e",
+"white": "#eeeae4"
+},
+"masked fawn": {
+"kind": "mask",
+"base": "#d3ac78",
+"pattern": "#3a312d"
+}
+}
+}
+}

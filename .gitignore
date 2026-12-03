@@ -1,0 +1,8 @@
+bin/
+obj/
+publish/
+dist/
+__pycache__/
+*.user
+.vs/
+art/out/
