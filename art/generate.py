@@ -94,7 +94,8 @@ def export(sets):
         offsets.append(len(blob))
         write(age, blob, meta)
     blob = bytearray()
-    meta = dict(props=[], beds=[], bedWidth=props.BED_W, bedHeight=props.BED_H, bedSeat={a: props.bed_seat(a) for a in props.BED_SCALE})
+    meta = dict(props=[], beds=[], bedWidth=props.BED_W, bedHeight=props.BED_H, bedSeat={a: props.bed_seat(a) for a in props.BED_SCALE},
+                chute=dict(width=props.CHUTE_W, height=props.CHUTE_H, frames=props.CHUTE_FRAMES, gripY=Q.CHUTE_GRIP[1]))
     for n, (fn, cnt, ms) in props.PROPS.items():
         ims = [fn(i) for i in range(cnt)]
         meta["props"].append(dict(name=n, frames=cnt, ms=ms, width=ims[0].width, height=ims[0].height))
@@ -104,6 +105,8 @@ def export(sets):
         meta["beds"].append(n)
         for a in ("adult", "young"):
             blob += fn(0, a).tobytes() + fn(1, a).tobytes()
+    for i in range(props.CHUTE_FRAMES):  # parachute canopy, slot planes, after the beds
+        blob += props.chute_canopy(i).tobytes()
     write("props", zlib.compress(bytes(blob), 9), meta)
 
 
@@ -147,6 +150,16 @@ def label(im, texts, cols, cell):
     for i, t in enumerate(texts):
         d.text(((i % cols) * cell[0] + 6, (i // cols) * cell[1] + 4), t, fill="#ffffff")
     return im
+
+
+def bed_like(sl, cols):
+    """Colours a slot plane with the add-on colours, like the app does for beds and the parachute."""
+    out = np.zeros(sl.shape + (4,), np.uint8)
+    ra, rb = P.ramp(cols[0]), P.ramp(cols[1])
+    for nm, col in dict(a0=ra[1], a1=ra[3], a2=ra[4], b0=rb[1], b1=rb[3], b2=rb[4], aline=ra[0]).items():
+        out[sl == C.S[nm], :3] = col
+        out[sl == C.S[nm], 3] = 255
+    return Image.fromarray(out, "RGBA")
 
 
 def bed_image(name, part, cols, age):
@@ -194,7 +207,7 @@ GROUPS = {
     "4_sleeping": ["sleep", "sleep_side", "sleep_back", "sleep_loaf"],
     "5_corner": ["corner_sit", "corner_lie", "corner_watch", "corner_sleep"],
     "6_interaction": ["play", "eat", "petted", "speak", "wave", "held", "peek", "liedown"],
-    "7_tricks": ["rollover", "scratch", "tap"],
+    "7_tricks": ["rollover", "scratch", "tap", "chute"],
 }
 
 
@@ -204,6 +217,15 @@ def scene(name, n, im, k=0):
         return on_corner(im, is_young(name))
     if n == "climb":
         return on_wall(im)
+    if n == "chute":
+        out = Image.new("RGBA", (C.W, C.H + 48))
+        can = bed_like(props.chute_canopy(min(k // 1, 6) if False else 4), ("#c8324a", "#f2c230"))
+        sc = Q.KITTEN_SCALE if is_young(name) else 1
+        can = can.resize((round(can.width * sc), round(can.height * sc)), Image.NEAREST)
+        grip = C.GROUND + (Q.CHUTE_GRIP[1] - C.GROUND) * sc
+        out.alpha_composite(can, (C.W // 2 - can.width // 2, round(48 + grip - can.height + 1)))
+        out.alpha_composite(im, (0, 48))
+        return out.crop((0, 0, C.W, C.H))  # previews keep the frame size
     if n == "scratch":
         out = Image.new("RGBA", (C.W, C.H))
         s = props.post(0)

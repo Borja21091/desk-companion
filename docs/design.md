@@ -12,6 +12,7 @@
 - Companions stand on platforms: the bottom of each screen's work area, and the visible parts of window top edges (maximised windows and covered parts excluded). They ride windows that move slowly and fall when a window moves fast, closes, or is covered.
 - Each companion has needs (rest, hunger, boredom, affection) that only bias choices. The brain scores actions by weight × temperament × needs, with cooldowns; the time of day shifts energy. Each action is a script (an iterator) that runs one step per tick.
 - Visits: companions come on their own every few minutes (rare, normal, often), up to a set number at once, and leave after a while. Calling one always works, also during quiet hours. Full-screen apps, presentations, and a locked screen hide them.
+- A fall longer than 280 px (times the size) opens a parachute after a short free fall: the companion sinks at about 95 px/s and drifts a little. The canopy is a prop drawn in the add-on colours whose lines end at the paws of the `chute` animation. One in five own visits floats in from the top of the screen.
 - Several companions on the same edge may greet, play tag, or nap together.
 - Breeds (`Breeds.cs`) list the coat patterns that suit them, each with matching colours; a mixed breed per species has every pattern.
 

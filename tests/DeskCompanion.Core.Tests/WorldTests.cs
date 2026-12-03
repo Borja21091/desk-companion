@@ -96,7 +96,7 @@ public class WorldTests
         var after = closes ? d with { Windows = [] } : d with { Windows = [new WindowInfo(7, new(1300, 200, 1900, 600))] };
         w.Tick(Dt, after);
         Assert.True(w.Companion.Falling);
-        Run(w, after, 3, () => !w.Companion.Falling);
+        Run(w, after, 15, () => !w.Companion.Falling); // a long fall opens the parachute
         Assert.Equal(1032, w.Companion.Y);
     }
 
@@ -107,7 +107,7 @@ public class WorldTests
         var w = Spawned(d);
         var covered = d with { Windows = [new WindowInfo(8, new(200, 300, 1200, 950)), .. d.Windows] };
         w.Tick(Dt, covered);
-        Run(w, covered, 3, () => !w.Companion.Falling);
+        Run(w, covered, 15, () => !w.Companion.Falling);
         Assert.Equal(1032, w.Companion.Y);
     }
 
@@ -145,7 +145,7 @@ public class WorldTests
         w.Tick(Dt, Desk());
         Assert.Equal("held", w.Companion.Animation);
         w.PointerUp(1, 900, 300);
-        Run(w, Desk(), 4, () => !w.Companion.Falling);
+        Run(w, Desk(), 15, () => !w.Companion.Falling);
         Assert.Equal(1032, w.Companion.Y);
     }
 

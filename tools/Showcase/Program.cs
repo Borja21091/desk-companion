@@ -174,6 +174,14 @@ Scene("friends", 720, 260, [], Quiet(miso, pip), (t, w, _) =>
     }, 12, cursor: t => t < 5 ? (160 + 300 * Math.Sin(t * .9) + 150, 290) : t < 8 ? (480 + 80 * Math.Sin(t * 2), 108) : (200 + 40 * Math.Sin(t * 3), 290), seed: 6);
 }
 
+// A cat floats down by parachute; a puppy dropped from a window opens one too.
+Scene("parachute", 560, 420, [new WindowInfo(1, new(330, 80, 540, 200))], Quiet(miso with { AddOns = ["bell"] }, pip), (t, w, _) =>
+{
+    if (At(t, 0)) { w.Spawn(); w.Spawn(pip.Id); }
+    if (At(t, .1)) { w.Companion.FloatIn(160, -40); w.CompanionOf(pip.Id)!.Place(440, 80, -1); }
+    if (At(t, 2.2)) w.CompanionOf(pip.Id)!.Place(560, 80, 1); // off the edge: it falls
+}, 9, cursor: _ => (530, 30), seed: 7);
+
 // Sleeping in the bed.
 Scene("sleep", 360, 220, [], Quiet(miso with { BedPlaced = true, BedX = 180, BedY = 184 }), (t, w, _) =>
 {

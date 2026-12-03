@@ -153,7 +153,8 @@ public sealed partial class Companion
         ClipY = null;
         VY = 0;
         LeaveFurniture();
-        Drop();
+        DropCarried();
+        CloseChute();
     }
 
     /// <summary>Gets out of a bed or box, stops using a prop, and stops the script that used it.</summary>
@@ -174,7 +175,7 @@ public sealed partial class Companion
     }
 
     /// <summary>Lets go of what is in the mouth; it falls from there.</summary>
-    private void Drop()
+    private void DropCarried()
     {
         if (Carrying is not { } p) return;
         Carrying = null;
@@ -338,15 +339,82 @@ public sealed partial class Companion
         ResetBody();
         Platform = null;
         Falling = true;
+        _fallTop = Y;
         Play("fall");
+    }
+
+    private double _fallTop;
+
+    // ---- parachute ---------------------------------------------------------------------------------------------------
+    /// <summary>Falls the rest of the way slowly, below a canopy in the add-on colours.</summary>
+    public bool Parachuting => _chute is { Gone: false };
+    private Prop? _chute;
+    private double _chutePhase;
+
+    /// <summary>A fall longer than this opens the parachute (in desktop pixels at size 1x).</summary>
+    public const double ChuteHeight = 280;
+    private const double ChuteSpeed = 95;
+
+    private void OpenChute()
+    {
+        if (Parachuting) return;
+        _chutePhase = Random.NextDouble() * 6.3;
+        _chute = _world.Add(PropKind.Chute, X, Y, percent: (int)Math.Round(Profile.SizePercent * Grown), owner: this);
+        PlaceChute();
+        Play("chute");
+    }
+
+    private void CloseChute()
+    {
+        if (_chute is not { } c) return;
+        _chute = null;
+        if (c.Gone) return;
+        c.Gone = true;
+        _world.Add(PropKind.Poof, c.X, c.Y - 20 * Scale * Grown, .36, Profile.SizePercent);
+    }
+
+    /// <summary>The canopy's lines end at the paws.</summary>
+    internal void PlaceChute()
+    {
+        if (_chute is not { } c) return;
+        double ground = _set.GroundRow - 1, grip = ground + (PropSprites.Instance.ChuteGripY - ground) * Grown;
+        (c.X, c.Y) = (X, Y + (grip + 1 - _set.GroundRow) * Scale);
+    }
+
+    /// <summary>How far it would fall from here; the bottom of the screen when nothing is below.</summary>
+    private double Drop()
+    {
+        var below = PetWorld.Landing(Platforms, X, Y, double.MaxValue);
+        return (below?.Y ?? _world.Nearest(X, Y).WorkArea.Bottom) - Y;
+    }
+
+    /// <summary>Starts a visit from above the top of the screen.</summary>
+    internal void FloatIn(double x, double top)
+    {
+        (X, Y) = (x, top);
+        Platform = null;
+        Falling = true;
+        VY = ChuteSpeed * Scale;
+        OpenChute();
     }
 
     private void Fall(double dt)
     {
-        VY = Math.Min(2200, VY + 1500 * dt);
         double before = Y;
+        // After a short free fall, when the whole drop is long and enough of it is left to glide.
+        if (!Parachuting && VY > 300 && Drop() is var left && left > 100 * Scale && Y + left - _fallTop > ChuteHeight * Scale) OpenChute();
+        if (Parachuting)
+        {
+            VY += (ChuteSpeed * Scale - VY) * Math.Min(1, dt * 3);
+            _chutePhase += dt;
+            var area = _world.Nearest(X, Y).WorkArea;
+            X = Math.Clamp(X + Math.Sin(_chutePhase * 1.3) * 28 * Scale * dt, area.Left + Half, area.Right - Half);
+            Play("chute", false);
+        }
+        else VY = Math.Min(2200, VY + 1500 * dt);
         Y += VY * dt;
         var hit = PetWorld.Landing(Platforms, X, before, Math.Max(Y, before));
+        PlaceChute();
         if (hit is null)
         {
             KeepOnDesktop();
@@ -357,6 +425,7 @@ public sealed partial class Companion
         bool hard = VY > 250;
         Falling = false;
         VY = 0;
+        CloseChute();
         if (Leaving) Run("leave", LeaveScript());
         else if (hard) Run("land", Once("land"));
         else Play("idle");

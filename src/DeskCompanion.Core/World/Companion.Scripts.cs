@@ -551,7 +551,7 @@ public sealed partial class Companion
         Platform = f;
         Y = f.Y;
         var open = new[] { -1, 1 }.Where(side => PlatformBuilder.Neighbour(Platforms, f, side) is null && !_world.Desktop.Screens.Any(s => s.Bounds.Contains(side < 0 ? f.Left - 5 : f.Right + 5, f.Y - 5))).ToList();
-        int way = Random.Next(4);
+        int way = Random.Next(5);
         if (way == 0 && open.Count > 0)
         {
             int side = open[Random.Next(open.Count)];
@@ -562,6 +562,7 @@ public sealed partial class Companion
         {
             X = f.Left + Half + (f.Width - 2 * Half) * (.08 + .84 * Random.NextDouble());
             Facing = Random.Next(2) * 2 - 1;
+            if (way == 4) { FloatIn(X, _world.Nearest(X, Y).Bounds.Top - 20 * Scale); return; }
             if (way == 1) Run("enter", BoxScript());
             else if (way == 2 && _world.Nearest(X, Y).Bounds.Bottom > Y + 20) Run("enter", PeekScript());
             else

@@ -217,7 +217,7 @@ public sealed partial class Companion
         if (face != 0) foreach (var _ in Face(face)) yield return 0;
         if (Carrying is { } ball)
         {
-            Drop();
+            DropCarried();
             ball.VX = Facing * 40 * Scale;
             ball.Thrown = double.NegativeInfinity;
             Stats.Fetches++;

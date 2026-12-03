@@ -793,6 +793,30 @@ def tap(k, i, n):
                     paw=(94 + 3 * up, G - 9 * up), far_paw=(101 + 3 * up2, G - 2 - 9 * up2))
 
 
+# ---- parachute: hangs from the lines with both front paws up; the canopy is a prop (art/props.py) --------------------
+CHUTE_GRIP = (19, 30)  # the paws hold the lines at x = 80 +- 19, y = 30
+
+
+def chute(k, i, n):
+    """Hangs below a parachute: front paws up holding the lines, hind legs and tail dangling and swaying."""
+    p = 2 * PI * i / n
+    s, s2 = sin(p), sin(p - .9)
+    c = Canvas()
+    X0, sw = 80, 2.5 * s
+    gx, gy = CHUTE_GRIP
+    k.tail(c, [(X0 + sw, 106), (X0 + 10 + sw, 113), (X0 + 17 + sw * 2, 110), (X0 + 21 + s2 * 6, 101)])
+    for side in (1, -1):
+        k.limb(c, [(X0 + side * 8 + sw, 99), (X0 + side * 11 + sw, 107), (X0 + side * 9 + s2 * 3, 114), (X0 + side * 9 + s2 * 4, 119)],
+               (9, 7, 5, 4.5), paw_ang=1.45 - side * .2, seed=1 + (side > 0), paw=(6.2, 4.6))
+    sd = k.body(c, [(X0 + sw, 95, 15), (X0, 70, 13), (X0 + sw * .5, 83, 14), (X0, 59, 10)], ((X0 + sw, 99), (X0, 62), 15), front=True)
+    for side in (1, -1):  # arms reach up beside the head to the lines
+        k.limb(c, [(X0 + side * 10, 66), (X0 + side * 17, 56), (X0 + side * (gx + 1), 44), (X0 + side * gx, gy + 3)],
+               (7, 6, 4.8, 4.4), paw_ang=-1.57 + side * .15, seed=3 + (side > 0), paw=(5.6, 4.4))
+    k.neck(c, sd < 0, (X0, 60), -90)
+    k.head(c, X0, 44, yaw=0, eyes="happy" if i in (3, 4) else "open", ears=.15, pitch=-.15, tilt=.04 * s, mouth="pant" if k.dog else "closed")
+    return c.finish()
+
+
 # name: (function, frames, frame time in ms, loops)
 ANIMATIONS = {
     "idle": (idle, 8, 180, True), "look": (lookaround, 10, 220, False), "walk": (walk, 12, 70, True), "run": (run, 10, 50, True),
@@ -807,7 +831,7 @@ ANIMATIONS = {
     "climb": (climb, 8, 90, True), "stalk": (stalk, 8, 110, True), "wiggle": (wiggle, 6, 70, True), "pounce": (pounce, 5, 80, False),
     "play": (play, 8, 80, True), "eat": (eat, 6, 130, True), "petted": (petted, 8, 110, True), "speak": (speak, 4, 150, False),
     "wave": (wave, 6, 110, True), "held": (held, 8, 130, True), "peek": (peek, 8, 200, False),
-    "rollover": (rollover, 15, 110, False), "scratch": (scratch, 8, 90, True), "tap": (tap, 8, 60, True),
+    "rollover": (rollover, 15, 110, False), "chute": (chute, 8, 160, True), "scratch": (scratch, 8, 90, True), "tap": (tap, 8, 60, True),
 }
 
 

@@ -2,7 +2,7 @@ using DeskCompanion.Core.Sprites;
 
 namespace DeskCompanion.Core.World;
 
-public enum PropKind { Treat, Ball, Bed, Box, Heart, Sleep, Poof, Post, Carton, Bubble, Note, Laser, Star }
+public enum PropKind { Treat, Ball, Bed, Box, Heart, Sleep, Poof, Post, Carton, Bubble, Note, Laser, Star, Chute }
 
 /// <summary>A thing that is not a companion: toy, food, furniture, bubble, or particle. (X, Y) is the middle of its bottom edge.</summary>
 public sealed class Prop(int id, PropKind kind, double x, double y)

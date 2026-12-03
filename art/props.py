@@ -306,5 +306,45 @@ for _name, _draw in (("alert", _alert), ("question", _question), ("heart", _icon
                      ("sleep", _sleep), ("clock", _clock), ("cup", _cup), ("star", _icon(lambda i: star(3))), ("music", _notes), ("note", _icon(note))):
     PROPS["bubble_" + _name] = (_bubble(_draw), 6, 90)
 # Beds use palette slots (colours chosen by the user): (function, frames); frame 0 behind the cat, 1 in front of it.
+def chute_canopy(i):
+    """Parachute canopy and lines, as palette slots (main and detail colour of the add-ons): 0 packed, 1 opening,
+    2 open, 3-6 open and billowing. The lines end at the paws: x = W/2 +- 19, at the bottom row."""
+    import catdraw as C
+    import poses as Q
+    W, H = CHUTE_W, CHUTE_H
+    yy, xx = np.mgrid[0:H, 0:W].astype(float) + .5
+    out = np.zeros((H, W), np.uint8)
+    gx, cx, bottom = Q.CHUTE_GRIP[0], W / 2, H - 1
+    if i == 0:
+        open_, wob = .18, 0
+    elif i == 1:
+        open_, wob = .55, 0
+    else:
+        open_, wob = 1.0, [0, 1, 0, -1, 0][(i - 2) % 5]
+    rx, ry, top = 46 * open_ + 4, 26 * min(1, .4 + open_), 4 + (1 - open_) * 30
+    base = top + ry
+    dome = (((xx - cx) / rx) ** 2 + ((yy - base) / ry) ** 2 < 1) & (yy < base + 2 - 3 * np.cos((xx - cx) / rx * 4 * np.pi) * (open_ > .9) - wob * ((xx - cx) / rx))
+    gore = np.floor((np.arctan2(xx - cx, base + 20 - yy) + 1.6) / .4).astype(int) % 2 == 0
+    out[dome & gore] = C.S["a1"]
+    out[dome & ~gore] = C.S["b1"]
+    shade = dome & (yy > base - ry * .35)
+    out[shade & gore] = C.S["a0"]
+    out[shade & ~gore] = C.S["b0"]
+    out[dome & (yy < top + ry * .3) & (np.abs(xx - cx) < rx * .5)] = C.S["a2"]
+    out[dome & ~C.erode(dome)] = C.S["aline"]
+    # lines from the rim to the paws
+    for side in (-1, 1):
+        for frac in (.35, .7, .98):
+            x0, y0 = cx + side * rx * frac, base + 1
+            x1, y1 = cx + side * gx, bottom
+            for t in np.linspace(0, 1, 160):
+                x, y = int(round(x0 + (x1 - x0) * t)), int(round(y0 + (y1 - y0) * t))
+                if 0 <= x < W and 0 <= y < H and out[y, x] == 0:
+                    out[y, x] = C.S["aline"]
+    return out
+
+
+CHUTE_W, CHUTE_H, CHUTE_FRAMES = 112, 72, 7
+
 BEDS = {"cushion": cushion, "basket": basket}
 BED_W, BED_H, BED_SEAT = 160, 48, 12  # the cat lies BED_SEAT px above the bottom

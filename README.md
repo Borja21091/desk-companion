@@ -34,8 +34,11 @@ Your companion lives on the edges of your screen: the taskbar (or the Dock) and 
     <td align="center"><img src="docs/images/furniture.gif" width="360" alt="A cat scratches a post and sits in a cardboard box"><br><b>Furniture</b>: scratching post, cardboard box, and a bed of its own</td>
   </tr>
   <tr>
+    <td align="center"><img src="docs/images/parachute.gif" width="360" alt="A cat floats down by parachute and a puppy jumps off a window with one"><br><b>Parachute</b>: long falls end gently, and some visits drop in from the sky</td>
     <td align="center"><img src="docs/images/sleep.gif" width="280" alt="A cat curls up in its bed"><br><b>Naps</b>: five ways to fall asleep, four ways to sleep</td>
-    <td align="center"><br>✏️ <b>Reacts to you</b>: taps along while you type, watches windows you drag, peeks over window edges, and naps when you leave the computer.<br><br>⏰ <b>Focus timer and reminders</b>: it sleeps while you work, wakes you for the break, and brings notes at the times you set.</td>
+  </tr>
+  <tr>
+    <td align="center" colspan="2"><br>✏️ <b>Reacts to you</b>: taps along while you type, watches windows you drag, peeks over window edges, and naps when you leave the computer.<br><br>⏰ <b>Focus timer and reminders</b>: it sleeps while you work, wakes you for the break, and brings notes at the times you set.</td>
   </tr>
 </table>
 

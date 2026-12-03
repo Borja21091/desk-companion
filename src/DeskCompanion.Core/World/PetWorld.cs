@@ -242,7 +242,7 @@ public sealed class PetWorld
         c.Scheduler.End(Settings);
         foreach (var p in _props)
         {
-            if (p.Owner == c && p.Kind is PropKind.Bubble or PropKind.Sleep) p.Gone = true;
+            if (p.Owner == c && p.Kind is PropKind.Bubble or PropKind.Sleep or PropKind.Chute) p.Gone = true;
             if (p.Owner == c && p.Kind == PropKind.Note) p.Owner = null; // the note stays where it was brought
             if (p.Kind == PropKind.Box && p.User == c) p.Gone = true;
             if (p.User == c) p.User = null;
@@ -645,6 +645,9 @@ public sealed class PetWorld
                 case PropKind.Note:
                     im = NoteImage(p);
                     break;
+                case PropKind.Chute:
+                    im = ChuteImage(p);
+                    break;
                 default:
                     string name = PictureOf(p);
                     int n = props.Count(name);
@@ -722,6 +725,20 @@ public sealed class PetWorld
         im = Scaler.Scale(im, p.SizePercent);
         _beds[b.Id] = (p, im);
         return im;
+    }
+
+    private readonly Dictionary<(int, int, string, string), PixelImage> _chutes = [];
+
+    /// <summary>Packed, opening, then open and billowing; coloured like the companion's add-ons.</summary>
+    private PixelImage ChuteImage(Prop p)
+    {
+        var s = PropSprites.Instance;
+        int frame = p.Age < .12 ? 0 : p.Age < .26 ? 1 : 2 + (int)((p.Age - .26) / .16) % (s.ChuteFrames - 2);
+        var pr = p.Owner?.Profile ?? Settings.Active;
+        var key = (frame, p.Percent, pr.AddOnColourA, pr.AddOnColourB);
+        if (_chutes.TryGetValue(key, out var im)) return im;
+        if (_chutes.Count > 64) _chutes.Clear();
+        return _chutes[key] = Scaler.Scale(s.Chute(frame, pr.AddOnColourA, pr.AddOnColourB), p.Percent);
     }
 
     private PixelImage NoteImage(Prop n)

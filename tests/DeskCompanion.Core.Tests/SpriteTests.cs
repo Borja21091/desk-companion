@@ -61,7 +61,7 @@ public class SpriteTests
     public void All_sets_have_the_same_actions_and_all_frames_unpack()
     {
         var names = SpriteSet.Get("cat").Animations.Keys.Order().ToList();
-        Assert.Equal(44, names.Count);
+        Assert.Equal(45, names.Count);
         foreach (var s in SetNames)
         {
             var set = SpriteSet.Get(s);

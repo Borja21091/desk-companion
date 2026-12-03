@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.1
+
+- Parachute: a fall from high up (a window that closes, or a drop after carrying) opens a parachute in the companion's add-on colours, and it floats down gently. Some visits now start by parachuting in from the top of the screen.
+
 ## 0.3.0
 
 First public release.

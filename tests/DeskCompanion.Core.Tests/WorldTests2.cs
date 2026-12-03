@@ -226,6 +226,79 @@ public class WorldTests2
     }
 
     [Fact]
+    public void A_long_fall_opens_the_parachute_and_lands_softly()
+    {
+        var w = Spawned(Quiet(), Desk());
+        var c = w.Companion;
+        w.PointerDown(c.Id, c.X, c.Y - 40);
+        for (int i = 0; i < 40; i++) w.PointerMove(c.Id, 900, 100, 0, -25, true);
+        w.PointerUp(c.Id, 900, 100);
+        bool opened = false;
+        double fastest = 0, t = 0;
+        Run(w, () => Desk(), 20, () =>
+        {
+            t += Dt;
+            if (c.Parachuting)
+            {
+                opened = true;
+                var chute = w.Props.Single(p => p.Kind == PropKind.Chute);
+                Assert.True(chute.Y < c.Y - 40, "canopy above the companion");
+                if (t > 1.5) fastest = Math.Max(fastest, c.VY);
+                Assert.Equal("chute", c.Animation);
+            }
+            return !c.Falling;
+        });
+        Assert.True(opened);
+        Assert.InRange(fastest, 50, 140);
+        Assert.Equal(1032, c.Y);
+        Assert.DoesNotContain(w.Props, p => p.Kind == PropKind.Chute);
+        Assert.NotEqual("land", c.Action); // soft landing
+    }
+
+    [Fact]
+    public void A_short_fall_needs_no_parachute()
+    {
+        var d = Desk(700, 680) with { Windows = [new WindowInfo(7, new RectD(300, 900, 1300, 1000))] };
+        var w = Spawned(Quiet(), d);
+        bool opened = false;
+        Run(w, () => d with { Windows = [] }, 5, () => { opened |= w.Companion.Parachuting; return false; });
+        Assert.False(opened);
+        Assert.Equal(1032, w.Companion.Y);
+    }
+
+    [Fact]
+    public void Grabbing_a_parachuting_companion_packs_the_parachute_away()
+    {
+        var w = new PetWorld(Quiet(), new Random(1));
+        w.Tick(Dt, Desk());
+        w.Spawn();
+        w.Companion.FloatIn(900, -20);
+        Run(w, () => Desk(), 1);
+        Assert.True(w.Companion.Parachuting);
+        var c = w.Companion;
+        w.PointerDown(c.Id, c.X, c.Y - 40);
+        for (int i = 0; i < 5; i++) w.PointerMove(c.Id, 900, 300, 5, 5, true);
+        w.Tick(Dt, Desk());
+        Assert.False(c.Parachuting);
+        Assert.DoesNotContain(w.Props, p => p.Kind == PropKind.Chute);
+    }
+
+    [Fact]
+    public void Some_own_visits_come_down_by_parachute()
+    {
+        var w = new PetWorld(Quiet() with { OwnVisits = true, Frequency = VisitFrequency.Often, MaxVisitMinutes = 1 }, new Random(2));
+        int floated = 0;
+        bool was = false;
+        for (int i = 0; i < 30 * 3600 * 3 && floated == 0; i++)
+        {
+            w.Tick(Dt, Desk());
+            if (w.Companion.Present && !was && w.Companion.Parachuting) floated++;
+            was = w.Companion.Present;
+        }
+        Assert.True(floated > 0);
+    }
+
+    [Fact]
     public void Shows_a_bubble_for_a_strong_need()
     {
         var w = Spawned(Quiet(), Desk());
