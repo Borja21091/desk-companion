@@ -110,3 +110,29 @@ public class UpdateTests : IDisposable
         Assert.Equal(UpdateState.Failed, u.State);
     }
 }
+
+public class UpdatePolicyTests
+{
+    private static AppMoment Quiet => new(AwaySeconds: 60, SettingsOpen: false, FocusTimer: false, Laser: false, NoteWaiting: false, ReadySeconds: 10, IdleSeconds: 0);
+
+    [Fact]
+    public void Installs_when_every_companion_has_been_away_for_a_while() => Assert.True(UpdatePolicy.MayInstallNow(Quiet));
+
+    [Fact]
+    public void Waits_while_the_user_is_busy_with_the_app()
+    {
+        Assert.False(UpdatePolicy.MayInstallNow(Quiet with { AwaySeconds = 5 }));
+        Assert.False(UpdatePolicy.MayInstallNow(Quiet with { SettingsOpen = true }));
+        Assert.False(UpdatePolicy.MayInstallNow(Quiet with { FocusTimer = true }));
+        Assert.False(UpdatePolicy.MayInstallNow(Quiet with { Laser = true }));
+        Assert.False(UpdatePolicy.MayInstallNow(Quiet with { NoteWaiting = true }));
+    }
+
+    [Fact]
+    public void After_a_day_a_companion_that_never_leaves_does_not_block_it()
+    {
+        var always = Quiet with { AwaySeconds = 0, ReadySeconds = 25 * 3600 };
+        Assert.False(UpdatePolicy.MayInstallNow(always with { IdleSeconds = 10 }));
+        Assert.True(UpdatePolicy.MayInstallNow(always with { IdleSeconds = 600 }));
+    }
+}

@@ -19,5 +19,6 @@
 ## Updates
 
 - The app asks `api.github.com/repos/Borja21091/desk-companion/releases/latest` one minute after start and then once a day. Only release files of this repository are accepted.
+- By default a newer version is downloaded as soon as it is found and installed at a quiet moment (`UpdatePolicy`): every companion has been away for 30 s, and the settings window, focus timer, laser, and reminder notes are not in use. After a day of waiting it also installs when the computer has been idle for five minutes. With "Ask before installing" the tray offers the update instead.
 - A download is checked against the release's `SHA256SUMS.txt` before it is used. On Windows the installer runs as `Setup.exe /S /UPDATE`: it waits for the app to quit, installs, and starts the new version. On macOS the app bundle is replaced after the app quits. The portable exe only points to the release page.
 - Releases are built by `.github/workflows/release.yml` when a `v*.*.*` tag is pushed; the notes come from `CHANGELOG.md`.

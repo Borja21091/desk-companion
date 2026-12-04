@@ -61,6 +61,7 @@ public sealed class App : Application
     private void Start(string[] args)
     {
         _store = new SettingsStore(SettingsStore.DefaultPath);
+        bool firstStart = !File.Exists(_store.Path);
         var settings = _store.Load();
         _platform = IPlatform.Create();
         _world = new PetWorld(settings) { TextRenderer = NoteText };
@@ -69,12 +70,18 @@ public sealed class App : Application
         _world.SettingsChanged += s => { Save(s); _window?.Refresh(); BuildProfileMenu(); };
         _platform.Pointer += OnPointer;
         BuildTray();
+        string current = Updates.Current.ToString(3);
+        if (settings.LastVersion != current)
+        {
+            if (settings.LastVersion != "") _tray.ToolTipText = $"Desk Companion was updated to {current}";
+            _world.Apply(_world.Settings with { LastVersion = current });
+            Save(_world.Settings);
+        }
         ApplySystem(settings);
         Updater.Changed += () => Dispatcher.UIThread.Post(() => { UpdateTray(); UpdateChanged?.Invoke(); });
         _timer.Tick += (_, _) => Tick();
         _timer.Interval = TimeSpan.FromMilliseconds(33);
         _timer.Start();
-        bool firstStart = !File.Exists(_store.Path);
         if (firstStart) Save(_world.Settings);
         if (firstStart || args.Contains("--settings")) ShowSettings();
         if (args.Contains("--spawn")) Dispatcher.UIThread.Post(() => { Tick(); _world.Spawn(); });
@@ -108,9 +115,28 @@ public sealed class App : Application
             _nextUpdateCheck = now + 24 * 3600;
             if (_world.Settings.CheckUpdates) _ = Updater.CheckAsync();
         }
+        AutoUpdate(now, snapshot);
     }
 
     // ---- updates ---------------------------------------------------------------------------------------------------
+    private double _awaySince, _readySince = -1;
+
+    /// <summary>With automatic updates on: downloads a newer version as soon as it is found, and installs it at a quiet
+    /// moment (see <see cref="UpdatePolicy"/>). The installer starts the new version again.</summary>
+    private void AutoUpdate(double now, DesktopSnapshot desktop)
+    {
+        if (_world.Companions.Any(c => c.Present)) _awaySince = now;
+        var s = _world.Settings;
+        var u = Updater;
+        if (!s.CheckUpdates || !s.AutoInstall || u.Kind == UpdateKind.NotifyOnly || u.Latest is not { } r || r.Version.ToString(3) == s.SkippedVersion) return;
+        if (u.State == UpdateState.Available) { _ = u.DownloadAsync(); return; }
+        if (u.State != UpdateState.Ready) { _readySince = -1; return; }
+        if (_readySince < 0) _readySince = now;
+        var moment = new AppMoment(now - _awaySince, _window is not null, _world.Focus.Phase != FocusPhase.Off, _world.Laser,
+            _world.Props.Any(p => p.Kind == PropKind.Note), now - _readySince, desktop.IdleSeconds);
+        if (UpdatePolicy.MayInstallNow(moment)) UpdateNow();
+    }
+
     public void CheckForUpdates() => _ = Updater.CheckAsync();
 
     /// <summary>Downloads, checks, and installs the newer version, then quits; or opens the release page when this copy

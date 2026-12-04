@@ -97,11 +97,13 @@ xattr -dr com.apple.quarantine "/Applications/Desk Companion.app"
 
 ## Updates
 
-Desk Companion checks this repository for a new version once a day. When there is one, the tray menu shows **Update to x.y.z**. One click downloads it, checks it against the release's SHA-256 checksums, installs it, and starts the new version. Nothing is installed without your click. You can turn the check off in Settings → About.
+Desk Companion keeps itself up to date. Once a day it asks this repository whether there is a new version. If there is, it downloads it in the background, checks it against the release's SHA-256 checksums, and installs it the next time no companion is out. The app then starts again by itself, and the tray tooltip says it was updated.
+
+Prefer to decide yourself? In Settings → About choose **Ask before installing** (the tray then shows **Update to x.y.z**) or **Don't check**. The portable exe cannot replace itself: it tells you about a new version and opens the download page.
 
 ## Privacy
 
-- The only network request is the daily update check to GitHub, and it can be switched off. It sends no information about you or your computer.
+- The only network requests are the daily update check to GitHub and, when there is a new version, its download. Both can be switched off. It sends no information about you or your computer.
 - Typing reactions use only how many keys were pressed, never which keys.
 - Settings and statistics stay on your computer: `%AppData%\DeskCompanion` on Windows and `~/Library/Application Support/DeskCompanion` on macOS.
 

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.2
+
+- Updates install by themselves: a new version is downloaded in the background and installed while no companion is out; the app then starts again. Choose "Ask before installing" or "Don't check" in Settings → About.
+- After an automatic update, the tray tooltip says which version was installed.
+
 ## 0.3.1
 
 - Parachute: a fall from high up (a window that closes, or a drop after carrying) opens a parachute in the companion's add-on colours, and it floats down gently. Some visits now start by parachuting in from the top of the screen.

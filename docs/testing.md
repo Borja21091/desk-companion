@@ -70,3 +70,4 @@ Use the build for your Mac's processor. None of this could be run on Linux; the 
 3. **Update** on macOS: the app quits and reopens as the new version, without a Gatekeeper prompt.
 4. The portable exe shows "Version x.y.z is out" and opens the release page.
 5. "Skip this version" hides the tray item until the next release. Turning the check off stops it.
+6. **Automatic (default):** with an older version running and no companion out, the new version downloads, installs, and starts within a minute or two of being found; the tray tooltip says "Desk Companion was updated to x.y.z". With a companion out, it waits until the companion leaves. With the settings window open, it waits until it is closed.

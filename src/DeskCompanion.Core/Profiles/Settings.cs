@@ -34,6 +34,10 @@ public sealed record Settings
     public bool TypingReaction { get; init; } = true;
     /// <summary>Asks GitHub once a day whether there is a newer version. Nothing else is sent.</summary>
     public bool CheckUpdates { get; init; } = true;
+    /// <summary>Downloads a newer version by itself and installs it when no companion is out; otherwise asks first.</summary>
+    public bool AutoInstall { get; init; } = true;
+    /// <summary>The version that ran last time, to tell the user about an update that installed itself.</summary>
+    public string LastVersion { get; init; } = "";
     /// <summary>A version that the user chose to skip.</summary>
     public string SkippedVersion { get; init; } = "";
     public int FocusMinutes { get; init; } = 25;
@@ -70,6 +74,7 @@ public sealed record Settings
             QuietToHour = Math.Clamp(QuietToHour, 0, 23),
             Hotkey = Hotkey ?? "",
             SkippedVersion = SkippedVersion ?? "",
+            LastVersion = LastVersion ?? "",
         };
     }
 

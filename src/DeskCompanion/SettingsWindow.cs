@@ -312,8 +312,13 @@ public sealed class SettingsWindow : Window
         var link = new Button { Content = "github.com/" + Release.Owner + "/" + Release.Repository };
         link.Click += (_, _) => Updates.Open($"https://github.com/{Release.Owner}/{Release.Repository}");
         p.Children.Add(link);
-        p.Children.Add(Check("Check for updates once a day", S.CheckUpdates, v => Apply(S with { CheckUpdates = v })));
-        p.Children.Add(Plain("Only asks GitHub for the latest version number. Nothing about you or this computer is sent."));
+        int mode = !S.CheckUpdates ? 2 : S.AutoInstall ? 0 : 1;
+        p.Children.Add(Row("Updates", Choice(["Install automatically", "Ask before installing", "Don't check"], mode,
+            i => Apply(S with { CheckUpdates = i < 2, AutoInstall = i == 0 }))));
+        p.Children.Add(Plain(u.Kind == UpdateKind.NotifyOnly
+            ? "This copy cannot update itself (portable or not installed): a new version is announced, and the button opens the download page."
+            : "Checks GitHub once a day; only the latest version number is asked for, nothing about you or this computer is sent. " +
+              "Automatic updates install while no companion is out, and the app starts again by itself."));
         var status = new TextBlock { TextWrapping = TextWrapping.Wrap, FontSize = 14 };
         var notes = new TextBlock { TextWrapping = TextWrapping.Wrap, FontSize = 13, Opacity = .85 };
         var buttons = new WrapPanel();
